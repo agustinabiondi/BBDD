@@ -1,0 +1,277 @@
+DROP DATABASE IF EXISTS practica_3;
+CREATE DATABASE IF NOT EXISTS practica_3;
+
+USE practica_3;
+
+CREATE TABLE provincias (
+id INT PRIMARY KEY AUTO_INCREMENT,
+nombre VARCHAR(60),
+capital VARCHAR(60),
+gobernador VARCHAR(60),
+poblacion INT,
+superficie INT,
+autonoma_desde DATE
+);
+
+CREATE TABLE ciudades (
+id INT PRIMARY KEY AUTO_INCREMENT,
+nombre VARCHAR(60),
+provincia INT,
+poblacion INT,
+superficie INT,
+fundacion DATE,
+intendente VARCHAR(60),
+altitud INT,
+FOREIGN KEY (provincia) REFERENCES provincias(id)
+);
+
+CREATE TABLE clientes (
+id INT PRIMARY KEY AUTO_INCREMENT,
+nombre VARCHAR(60),
+apellido VARCHAR(60),
+
+tel VARCHAR(20),
+calle VARCHAR(40),
+altura INT,
+localidad INT,
+FOREIGN KEY (localidad) REFERENCES ciudades(id)
+);
+
+CREATE TABLE productos (
+id INT PRIMARY KEY AUTO_INCREMENT,
+descripcion VARCHAR(60),
+marca VARCHAR(40),
+precio DECIMAL(7,2),
+stock INT
+);
+
+CREATE TABLE compras (
+id INT PRIMARY KEY AUTO_INCREMENT,
+fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+cliente INT NOT NULL,
+producto INT NOT NULL,
+cant INT DEFAULT 1,
+FOREIGN KEY (cliente) REFERENCES clientes(id),
+FOREIGN KEY (producto) REFERENCES productos(id)
+);
+
+ALTER TABLE provincias ADD COLUMN region VARCHAR(20);
+ALTER TABLE provincias ADD COLUMN partido VARCHAR(50);
+USE practica_3;
+
+INSERT INTO provincias(nombre, capital, gobernador, poblacion, superficie, autonoma_desde)
+VALUES
+
+(&#39;Buenos Aires&#39;, &#39;La Plata&#39;, &#39;Axel Kicillof&#39;, 17541141, 307571, &#39;1820-02-11&#39;),
+(&#39;Catamarca&#39;, &#39;San Fernando del Valle de Catamarca&#39;, &#39;Raul Jalil&#39;, 415438, 102602, &#39;1821-08-
+25&#39;),
+(&#39;Chaco&#39;, &#39;Resistencia&#39;, &#39;Jorge Capitanich&#39;, 1204541, 99633, &#39;1951-08-08&#39;),
+(&#39;Chubut&#39;, &#39;Rawson&#39;, &#39;Mariano Arcioni&#39;, 618994, 224686, &#39;1955-06-15&#39;),
+(&#39;Cordoba&#39;, &#39;Cordoba&#39;, &#39;Juan Schiaretti&#39;, 3760450, 165321, &#39;1820-01-05&#39;),
+(&#39;Corrientes&#39;, &#39;Corrientes&#39;, &#39;Gustavo Valdes&#39;, 1120801, 88199, &#39;1814-04-20&#39;),
+(&#39;Entre Rios&#39;, &#39;Parana&#39;, &#39;Gustavo Border&#39;, 1385961, 78781, &#39;1814-04-23&#39;),
+(&#39;Formosa&#39;, &#39;Formosa&#39;, &#39;Gildo Insfran&#39;, 605193, 72066, &#39;1955-06-15&#39;),
+(&#39;Jujuy&#39;, &#39;San Salvador de Jujuy&#39;, &#39;Gerardo Morales&#39;, 770881, 53219, &#39;1836-12-17&#39;),
+(&#39;La Pampa&#39;, &#39;Santa Rosa&#39;, &#39;Carlos Verna&#39;, 358428, 143440, &#39;1951-08-08&#39;),
+(&#39;La Rioja&#39;, &#39;La Rioja&#39;, &#39;Ricardo Quintela&#39;, 393531, 89680, &#39;1820-03-01&#39;),
+(&#39;Mendoza&#39;, &#39;Mendoza&#39;, &#39;Rodolfo Suarez&#39;, 1990338, 148827, &#39;1820-03-01&#39;),
+(&#39;Misiones&#39;, &#39;Posadas&#39;, &#39;Oscar Herrera Ahuad&#39;, 1261294, 29801, &#39;1953-12-10&#39;),
+(&#39;Neuquen&#39;, &#39;Neuquen&#39;, &#39;Omar Gutierrez&#39;, 664057, 94078, &#39;1955-06-15&#39;),
+(&#39;Rio Negro&#39;, &#39;Viedma&#39;, &#39;Arabela Carreras&#39;, 747610, 203013, &#39;1955-06-15&#39;),
+(&#39;Salta&#39;, &#39;Salta&#39;, &#39;Gustavo Saenz&#39;, 1424397, 155488, &#39;1836-12-17&#39;),
+(&#39;San Juan&#39;, &#39;San Juan&#39;, &#39;Sergio Uñac&#39;, 781217, 89651, &#39;1820-03-01&#39;),
+(&#39;San Luis&#39;, &#39;San Luis&#39;, &#39;Alberto Rodriguez Saa&#39;, 508328, 76748, &#39;1820-03-01&#39;),
+(&#39;Santa Cruz&#39;, &#39;Rio Gallegos&#39;, &#39;Alicia Kirchner&#39;, 365698, 243943, &#39;1956-11-22&#39;),
+(&#39;Santa Fe&#39;, &#39;Santa Fe&#39;, &#39;Omar Perotti&#39;, 3536418, 133007, &#39;1816-05-10&#39;),
+(&#39;Santiago del Estero&#39;, &#39;Santiago del Estero&#39;, &#39;Gerardo Zamora&#39;, 978313, 136351, &#39;1820-04-27&#39;),
+(&#39;Tierra del Fuego, Antartida e Islas del Atlantico Sur&#39;, &#39;Ushuaia&#39;, &#39;Gustavo Melella&#39;, 173432,
+21571, &#39;1990-04-26&#39;),
+(&#39;Tucuman&#39;, &#39;San Miguel de Tucuman&#39;, &#39;Juan Luis Manzur&#39;, 1694656, 22524, &#39;1825-11-25&#39;),
+(&#39;Ciudad Autonoma de Buenos Aires&#39;, NULL, &#39;Horacio Rodriguez Larreta&#39;, 3075646, 203, &#39;1536-
+02-02&#39;);
+
+INSERT INTO ciudades(nombre,provincia,poblacion,superficie,fundacion,intendente, altitud)
+VALUES
+(&#39;Buenos Aires&#39;,24,2890151,203,&#39;1536-02-02&#39;,&#39;Horacio Rodriguez Larreta&#39;,25),
+(&#39;Cordoba&#39;,5,1317298,576,&#39;1573-07-06&#39;,&#39;Martin Llaryora&#39;,670),
+
+(&#39;Rosario&#39;,20,948312,179,&#39;1852-08-05&#39;,&#39;Pablo Javkin&#39;,25),
+(&#39;Mar del Plata&#39;,1,593337,79,&#39;1874-02-10&#39;,&#39;Guillermo Montenegro&#39;,38),
+(&#39;San Miguel de Tucuman&#39;,23,548866,91,&#39;1565-05-31&#39;,&#39;German Alfaro&#39;,431),
+(&#39;Salta&#39;,16,520683,60,&#39;1582-04-16&#39;,&#39;Bettina Romero&#39;,1187),
+(&#39;Santa Fe&#39;,20,391164,268,&#39;1573-11-15&#39;,&#39;Emilio Jaton&#39;,25),
+(&#39;Corrientes&#39;,6,346334,90,&#39;1588-04-03&#39;,&#39;Eduardo Tassano&#39;,62),
+(&#39;Bahia Blanca&#39;,1,291327,130,&#39;1828-04-11&#39;,&#39;Hector Gay&#39;,20),
+(&#39;Resistencia&#39;,3,290723,562,&#39;1878-01-27&#39;,&#39;Gustavo Martinez&#39;,50),
+(&#39;Posadas&#39;,13,275028,324,&#39;1870-03-18&#39;,&#39;Leonardo Stelatto&#39;,124),
+(&#39;Merlo&#39;,1,268961,173,&#39;1755-08-28&#39;,&#39;Gustavo Menendez&#39;,16),
+(&#39;Quilmes&#39;,1,262379,125,&#39;1666-08-14&#39;,&#39;Mayra Mendoza&#39;,17),
+(&#39;San Salvador de Jujuy&#39;,9,257970,19,&#39;1593-04-19&#39;,&#39;Raul Jorge&#39;,1259),
+(&#39;Guaymallen&#39;,12,252618,NULL,&#39;1858-05-14&#39;,&#39;Marcelino Iglesias&#39;,720),
+(&#39;Santiago del Estero&#39;,21,252192,40,&#39;1553-07-25&#39;,&#39;Norma Fuentes&#39;,182),
+(&#39;Gregorio de Laferrere&#39;,1,248362,24,&#39;1911-05-04&#39;,&#39;Fernando Espinoza&#39;,4),
+(&#39;Jose C. Paz&#39;,1,247217,50,&#39;1994-10-20&#39;,&#39;Mario Alberto Ishii&#39;,25),
+(&#39;Parana&#39;,7,247139,137,&#39;1813-06-25&#39;,&#39;Adan Bahl&#39;,77),
+(&#39;Banfield&#39;,1,246467,NULL,&#39;1960-10-28&#39;,&#39;Martin Insaurralde&#39;,16),
+(&#39;Gonzalez Catan&#39;,1,238067,168,&#39;1910-04-03&#39;,&#39;Fernando Espinoza&#39;,19),
+(&#39;Neuquen&#39;,14,231198,128,&#39;1904-09-12&#39;,&#39;Mariano Gaido&#39;,270),
+(&#39;Formosa&#39;,8,222226,75,&#39;1879-04-08&#39;,&#39;Jorge Jofre&#39;,57),
+(&#39;Lanus&#39;,1,215956,48,&#39;1945-01-01&#39;,&#39;Nestor Grindetti&#39;,9),
+(&#39;La Plata&#39;,1,193144,27,&#39;1882-11-19&#39;,&#39;Julio Garro&#39;,26),
+(&#39;Godoy Cruz&#39;,12,191299,107,&#39;1909-02-09&#39;,&#39;Tadeo Garcia Zalazar&#39;,730),
+(&#39;Isidro Casanova&#39;,1,190696,20,&#39;1911-05-15&#39;,&#39;Fernando Espinoza&#39;,14),
+(&#39;Las Heras&#39;,12,189067,NULL,&#39;1871-01-31&#39;,&#39;Mario Daniel Orozco&#39;,725),
+(&#39;Berazategui&#39;,1,180523,217,&#39;1960-1-04&#39;,&#39;Juan Jose Mussi&#39;,22),
+(&#39;La Rioja&#39;,11,178872,14,&#39;1591-05-20&#39;,&#39;Ines Brizuela y Doria&#39;,515),
+(&#39;Comodoro Rivadavia&#39;,4,175196,66,&#39;1901-02-23&#39;,&#39;Juan Pablo Luque&#39;,61),
+(&#39;Moreno&#39;,1,171849,184,&#39;1864-10-25&#39;,&#39;Mariel Fernandez&#39;,14),
+(&#39;San Luis&#39;,18,169947,256,&#39;1594-08-25&#39;,&#39;Sergio Tamayo&#39;,709),
+
+(&#39;San Miguel&#39;,1,168762,9,&#39;1864-05-18&#39;,&#39;Jaime Mendez&#39;,28),
+(&#39;San Fernando del Valle de Catamarca&#39;,2,159139,399,&#39;1683-07-05&#39;,&#39;Gustavo Saadi&#39;,519),
+(&#39;Rio Cuarto&#39;,5,157010,64,&#39;1786-11-11&#39;,&#39;Juan Manuel Llamosas&#39;,452),
+(&#39;Virrey del Pino&#39;,1,156132,117,NULL,&#39;Fernando Espinoza&#39;,NULL);
+
+INSERT INTO productos(descripcion, marca, precio, stock) VALUES
+(&#39;Birome azul&#39;, &#39;BIC&#39;, 13.99, 1000),
+(&#39;Birome roja&#39;, &#39;BIC&#39;, 13.99, 1000),
+(&#39;Birome verde&#39;, &#39;BIC&#39;, 13.99, 1000),
+(&#39;Birome negra&#39;, &#39;BIC&#39;, 13.99, 1000),
+(&#39;Resma A4&#39;, &#39;Ledesma&#39;, 182.99, 100),
+(&#39;Resma A4&#39;, &#39;Pumax&#39;, 169.99, 100),
+(&#39;Marcador de pizarra negro&#39;, &#39;Trabi&#39;, 99.99, 500),
+(&#39;Marcador de pizarra azul&#39;, &#39;Trabi&#39;, 99.99, 500),
+(&#39;Marcador de pizarra rojo&#39;, &#39;Trabi&#39;, 99.99, 500),
+(&#39;Marcador de pizarra verde&#39;, &#39;Trabi&#39;, 99.99, 500),
+(&#39;Cuaderno 48 hojas rayado&#39;, &#39;Rivadavia&#39;, 119.99, 500),
+(&#39;Cuaderno 48 hojas cuadriculado&#39;, &#39;Rivadavia&#39;, 119.99, 500),
+(&#39;Adhesivo para papel&#39;, &#39;Voligoma&#39;, 59.99, 1000),
+(&#39;Tijera&#39;, &#39;Maped&#39;, 89.99, 600),
+(&#39;Compas&#39;, &#39;Pizzini&#39;, 529.99, 100);
+
+INSERT INTO clientes(nombre,apellido,tel,calle,altura,localidad) VALUES
+(&#39;Juan&#39;, &#39;Perez&#39;, &#39;011 5555 5555&#39;, &#39;Baigorria&#39;, 5360, 1),
+(&#39;Maria&#39;, &#39;Garcia&#39;, &#39;351 5555 4444&#39;, &#39;San Martin&#39;, 1234, 2),
+(&#39;Jorge&#39;, &#39;Rodriguez&#39;, &#39;223 5555 3333&#39;, &#39;Jujuy&#39;, 1200, 4),
+(&#39;Juana&#39;, &#39;Martinez&#39;, &#39;341 4444 1234&#39;, &#39;Corrientes&#39;, 6500, 3),
+(&#39;Mario&#39;, &#39;Martinez&#39;, &#39;351 3333 6666&#39;, &#39;Rivadavia&#39;, 4366, 2),
+(&#39;Pedro&#39;, &#39;Gonzalez&#39;, &#39;381 4444 4321&#39;, &#39;Belgrano&#39;, 5674, 5),
+(&#39;Graciela&#39;, &#39;Rodriguez&#39;, &#39;341 1234 1234&#39;, &#39;Av. de Mayo&#39;, 3456, 3),
+
+(&#39;Antonia&#39;, &#39;Perez&#39;, &#39;011 5555 5555&#39;, &#39;Av. 9 de Julio&#39;, 2300, 1);
+
+INSERT INTO compras(fecha,cliente,producto,cant) VALUES
+(&#39;2022-05-12 17:30:00&#39;,1,5,10),
+(&#39;2022-05-12 17:35:00&#39;,3,7,20),
+(&#39;2022-05-13 17:40:00&#39;,3,12,30),
+(&#39;2022-05-13 17:45:00&#39;,4,7,20),
+(&#39;2022-05-14 16:15:00&#39;,2,14,20),
+(&#39;2022-05-15 15:10:00&#39;,8,2,10),
+(&#39;2022-05-15 15:15:00&#39;,7,3,50),
+(&#39;2022-05-15 18:00:00&#39;,4,6,50),
+(&#39;2022-05-16 09:00:00&#39;,6,13,15),
+(&#39;2022-05-16 11:30:00&#39;,5,7,5),
+(&#39;2022-05-16 17:10:00&#39;,5,8,10),
+(&#39;2022-05-16 17:30:00&#39;,1,9,30),
+(&#39;2022-05-16 17:40:00&#39;,2,10,25),
+(&#39;2022-05-17 10:30:00&#39;,1,11,15),
+(&#39;2022-05-17 10:40:00&#39;,2,12,15),
+(&#39;2022-05-17 15:00:00&#39;,5,1,20),
+(&#39;2022-05-17 15:50:00&#39;,7,4,10);
+UPDATE provincias
+SET region = &#39;Cuyo&#39;
+WHERE nombre IN (&#39;Mendoza&#39;, &#39;San Juan&#39;, &#39;San Luis&#39;);
+
+UPDATE provincias
+SET region = &#39;Patagonia&#39;
+WHERE nombre IN (&#39;Santa Cruz&#39;, &#39;Chubut&#39;, &#39;Rio Negro&#39;, &#39;Neuquen&#39;, &#39;La Pampa&#39;)
+OR nombre LIKE &#39;Tierra del%&#39;;
+
+UPDATE provincias
+
+SET region = &#39;Mesopotamia&#39;
+WHERE nombre IN (&#39;Entre Rios&#39;, &#39;Corrientes&#39;, &#39;Misiones&#39;);
+
+UPDATE provincias
+SET region = &#39;NOA&#39;
+WHERE nombre IN (&#39;Jujuy&#39;, &#39;Salta&#39;, &#39;Tucuman&#39;, &#39;Catamarca&#39;, &#39;La Rioja&#39;, &#39;Santiago del Estero&#39;);
+
+UPDATE provincias
+SET region = &#39;Pampa&#39;
+WHERE nombre IN (&#39;Santa Fe&#39;, &#39;Cordoba&#39;, &#39;Buenos Aires&#39;, &#39;Ciudad Autonoma de Buenos Aires&#39;);
+
+UPDATE provincias
+SET region = &#39;Chaco&#39;
+WHERE nombre IN (&#39;Chaco&#39;, &#39;Formosa&#39;);
+
+UPDATE provincias
+SET partido = &#39;PJ&#39;
+WHERE nombre IN (&#39;Buenos Aires&#39;, &#39;Catamarca&#39;, &#39;Cordoba&#39;, &#39;Entre Rios&#39;, &#39;Santa Cruz&#39;, &#39;Formosa&#39;,
+&#39;Chaco&#39;, &#39;La Pampa&#39;, &#39;La Rioja&#39;, &#39;Salta&#39;, &#39;San Juan&#39;, &#39;San Luis&#39;, &#39;Santa Fe&#39;, &#39;Tucuman&#39;);
+
+UPDATE provincias
+SET partido = &#39;UCR&#39;
+WHERE nombre IN (&#39;Corrientes&#39;, &#39;Jujuy&#39;, &#39;Mendoza&#39;, &#39;Santiago del Estero&#39;) OR id = 22;
+
+UPDATE provincias
+SET partido = &#39;Chubut Somos Todos&#39;
+WHERE nombre = &#39;Chubut&#39;;
+UPDATE provincias
+SET partido = &#39;Partido de la Concordia Social&#39;
+WHERE nombre = &#39;Misiones&#39;;
+UPDATE provincias
+
+SET partido = &#39;MPN&#39;
+WHERE nombre = &#39;Neuquen&#39;;
+UPDATE provincias
+SET partido = &#39;Juntos Somos Rio Negro&#39;
+WHERE nombre = &#39;Rio Negro&#39;;
+
+UPDATE provincias
+SET partido = &#39;PRO&#39;
+WHERE nombre IN (&#39;Ciudad Autonoma de Buenos Aires&#39;);
+ CONSULTAS
+1) Mostrar a todos los clientes
+SELECT * FROM CLIENTES
+
+2) Mostrar el nombre de todas las provincias
+SELECT NOMBRE FROM PROVINCIAS
+
+3) (subconsulta)Mostrar Los clientes con el apellido mas común
+-------------------------------------------------------------
+
+4) Mostrar Los 3 productos mas caros
+SELECT * FROM PRODUCTOS ORDER BY PRECIO DESC LIMIT 3;
+
+5) Mostrar las ciudades ordenadas por población
+SELECT * FROM CIUDADES ORDER BY POBLACION DESC;
+
+6) Mostrar las provincias con mas de 100k de habitantes y menos de 1 Millón
+SELECT * FROM PROVINCIAS WHERE POBLACION BETWEEN 100000 AND 1000000
+ 
+7) Mostrar el cliente y sus ciudades
+SELECT C.NOMBRE, CIU.NOMBRE FROM CLIENTES C JOIN CIUDADES CIU ON C.LOCALIDAD = CIU.ID;
+
+8) Mostrar ciudad y sus provincias
+SELECT C.NOMBRE, P.NOMBRE FROM CIUDADDES C JOIN PROVINCIAS P ON C.PROVINCIA = P.ID;
+
+9) Mostrar el stock total de productos
+select sum(stock) as total_stock from productos;
+
+10) Mostrar el precio promedio de los productos
+SELECT AVG(PRECIO) AS PROMEDIO_PRECIOS FROM PRODUCTOS;
+
+11) Mostrar la cantidad de clientes
+SELECT COUNT(*) AS CANTIDAD_CLIENTES FROM CLIENTES;
+
+12) Mostrar las 3 ciudades con mas población
+SELECT * FROM CIUDADES ORDER BY POBLACION DESC LIMIT 3;
+
+13) Mostrar los productos de los cuales queden menos de 10 en stock
+SELECT * FROM PRODUCTOS WHERE STOCK < 10;
+
+14) Mostrar el total gastado por cliente
+SELECT C.NOMBRE, C.APELLIDO , SUM(P.PRECIO * CO.CANT) AS TOTAL_GASTADO FROM COMPRAS CO  JOIN CLIENTES C ON CO.CLIENTE = C.ID JOIN PRODUCTOS P ON CO.PRODUCTO = P.ID GROUP BY C.ID;
+
+15) Mostrar la ultima compra realizada
+SELECT * FROM COMPRAS ORDER BY FECHA DESC LIMIT 1;
